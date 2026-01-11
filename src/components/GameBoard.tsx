@@ -35,7 +35,9 @@ export default function GameBoard() {
 
     useEffect(() => {
         // Logic kiểm tra kết quả
-        if (detectedNumber === currentQuestion.answer) {
+        // THÊM ĐIỀU KIỆN: && !showConfetti
+        // Nếu đang bắn pháo hoa (đã trả lời đúng rồi) thì không kiểm tra nữa
+        if (detectedNumber === currentQuestion.answer && !showConfetti) {
             setFeedback("GIỮ NGUYÊN TAY... ⏳");
             
             const timer = setTimeout(() => {
